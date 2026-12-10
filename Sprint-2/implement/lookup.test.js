@@ -1,6 +1,26 @@
 const createLookup = require("./lookup.js");
 
-test.todo("creates a country currency code lookup for multiple codes");
+// Given an array with multiple country and currency code pairs
+// When passed to createLookup()
+// Then it should return an object with country codes as keys and currency codes as values
+test("creates a country currency code lookup for multiple codes", () => {
+  expect(
+    createLookup([
+      ["US", "USD"],
+      ["CA", "CAD"],
+    ])
+  ).toEqual({
+    US: "USD",
+    CA: "CAD",
+  });
+});
+
+// Given an empty array
+// When passed to createLookup()
+// Then it should return an empty object
+test("creates an empty lookup for an empty array", () => {
+  expect(createLookup([])).toEqual({});
+});
 
 /*
 

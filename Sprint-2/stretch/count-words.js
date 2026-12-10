@@ -26,3 +26,38 @@
 
 3. Order the results to find out which word is the most common in the input
 */
+
+function countWords(string) {
+  // Removes all punctuation marks using a regular expression with Unicode support
+  const cleanString = string.replace(/\p{Punctuation}/gu, "");
+
+  // Converts the string to lowercase
+  const lowercaseString = cleanString.toLowerCase();
+
+  // Splits the text into an array of words
+  const words = lowercaseString.split(" ");
+
+  const wordCounts = {};
+
+  // Counts the occurrences of each word
+  for (const word of words) {
+    if (Object.hasOwn(wordCounts, word)) {
+      wordCounts[word]++;
+    } else {
+      wordCounts[word] = 1;
+    }
+  }
+
+  // Converts the object into an array of key-value pairs
+  const wordCountPairs = Object.entries(wordCounts);
+
+  // Sorts the entries by word count in descending order
+  wordCountPairs.sort((a, b) => b[1] - a[1]);
+
+  // Converts the sorted entries back into an object
+  const sortedWordCounts = Object.fromEntries(wordCountPairs);
+
+  return sortedWordCounts;
+}
+
+module.exports = countWords;

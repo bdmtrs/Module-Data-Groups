@@ -1,4 +1,9 @@
 // Predict and explain first...
+/*
+  The program will print "undefined" instead of the house number.
+  The "address" is an object, not an array, so "address[0]" looks for a property named "0" and there is none.
+  The property must be used by its name ("address.houseNumber").
+*/
 
 // This code should log out the houseNumber from the address object
 // but it isn't working...
@@ -12,4 +17,4 @@ const address = {
   postcode: "XYZ 123",
 };
 
-console.log(`My house number is ${address[0]}`);
+console.log(`My house number is ${address.houseNumber}`);
