@@ -1,4 +1,6 @@
-let countdownTimer;
+let countdownTimer; // Countdown interval
+let countdownRemainingSeconds; // Number of seconds remaining in the countdown
+let isCountdownPaused = false; // Indicates whether the countdown is paused
 
 function setAlarm() {
   // Stops the previous countdown
@@ -9,27 +11,53 @@ function setAlarm() {
   stopFlashing();
 
   const alarmSet = document.getElementById("alarmSet");
+  const pauseButton = document.getElementById("pause");
 
   // Converts the input value to a number
-  let remainingSeconds = Number(alarmSet.value);
+  countdownRemainingSeconds = Number(alarmSet.value);
 
   // Displays the initial time
-  updateTimeRemaining(remainingSeconds);
+  updateTimeRemaining(countdownRemainingSeconds);
 
-  // Updates the remaining time and checks if the alarm should play
-  function countdown() {
-    remainingSeconds--;
-    updateTimeRemaining(remainingSeconds);
-
-    if (remainingSeconds === 0) {
-      clearInterval(countdownTimer);
-      playAlarm();
-      startFlashing();
-    }
-  }
+  // Resets the pause state and enables the Pause button
+  isCountdownPaused = false;
+  pauseButton.innerText = "Pause";
+  pauseButton.disabled = false;
 
   // Starts the countdown
   countdownTimer = setInterval(countdown, 1000);
+}
+
+function countdown() {
+  // Decreases and displays the remaining time
+  countdownRemainingSeconds--;
+  updateTimeRemaining(countdownRemainingSeconds);
+
+  // Activates the alarm when the countdown reaches zero
+  if (countdownRemainingSeconds === 0) {
+    clearInterval(countdownTimer);
+    playAlarm();
+    startFlashing();
+
+    // Disables the Pause button
+    document.getElementById("pause").disabled = true;
+  }
+}
+
+function toggleCountdownPause() {
+  const pauseButton = document.getElementById("pause");
+
+  if (isCountdownPaused === false) {
+    // Pauses the countdown
+    clearInterval(countdownTimer);
+    pauseButton.innerText = "Resume";
+    isCountdownPaused = true;
+  } else {
+    // Resumes the countdown
+    countdownTimer = setInterval(countdown, 1000);
+    pauseButton.innerText = "Pause";
+    isCountdownPaused = false;
+  }
 }
 
 function updateTimeRemaining(totalSeconds) {
@@ -47,7 +75,7 @@ function updateTimeRemaining(totalSeconds) {
   timeRemaining.innerText = `Time Remaining: ${formattedMinutes}:${formattedSeconds}`;
 }
 
-let flashingTimer;
+let flashingTimer; // Background flashing interval
 
 function startFlashing() {
   const flashColor = "red"; // Background color used for flashing
@@ -88,6 +116,11 @@ function stopFlashing() {
 
 // Registers the handler for the Stop Alarm button
 document.getElementById("stop").addEventListener("click", stopFlashing);
+
+// Registers the handler for the Pause button
+document
+  .getElementById("pause")
+  .addEventListener("click", toggleCountdownPause);
 
 // DO NOT EDIT BELOW HERE
 
