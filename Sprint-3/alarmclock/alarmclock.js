@@ -1,4 +1,9 @@
+let countdownTimer;
+
 function setAlarm() {
+  // Stops the previous countdown
+  clearInterval(countdownTimer);
+
   const alarmSet = document.getElementById("alarmSet");
 
   // Converts the input value to a number
@@ -6,6 +11,20 @@ function setAlarm() {
 
   // Displays the initial time
   updateTimeRemaining(remainingSeconds);
+
+  // Updates the remaining time and checks if the alarm should play
+  function countdown() {
+    remainingSeconds--;
+    updateTimeRemaining(remainingSeconds);
+
+    if (remainingSeconds === 0) {
+      clearInterval(countdownTimer);
+      playAlarm();
+    }
+  }
+
+  // Starts the countdown
+  countdownTimer = setInterval(countdown, 1000);
 }
 
 function updateTimeRemaining(totalSeconds) {
