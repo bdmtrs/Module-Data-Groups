@@ -1,3 +1,5 @@
+// === Countdown ===
+
 let countdownTimer; // Countdown interval
 let countdownRemainingSeconds; // Number of seconds remaining in the countdown
 let isCountdownPaused = false; // Indicates whether the countdown is paused
@@ -25,10 +27,10 @@ function setAlarm() {
   pauseButton.disabled = false;
 
   // Starts the countdown
-  countdownTimer = setInterval(countdown, 1000);
+  countdownTimer = setInterval(updateCountdown, 1000);
 }
 
-function countdown() {
+function updateCountdown() {
   // Decreases and displays the remaining time
   countdownRemainingSeconds--;
   updateTimeRemaining(countdownRemainingSeconds);
@@ -54,7 +56,7 @@ function toggleCountdownPause() {
     isCountdownPaused = true;
   } else {
     // Resumes the countdown
-    countdownTimer = setInterval(countdown, 1000);
+    countdownTimer = setInterval(updateCountdown, 1000);
     pauseButton.innerText = "Pause";
     isCountdownPaused = false;
   }
@@ -75,13 +77,16 @@ function updateTimeRemaining(totalSeconds) {
   timeRemaining.innerText = `Time Remaining: ${formattedMinutes}:${formattedSeconds}`;
 }
 
+// === Background flashing ===
+
 let flashingTimer; // Background flashing interval
 
 function startFlashing() {
   const flashColor = "red"; // Background color used for flashing
-  const flashingDurationSeconds = 30; // Maximum flashing duration in seconds
+  const flashingDuration = 10000; // Maximum flashing duration in milliseconds
+  const flashingInterval = 300; // Flashing interval in milliseconds
   let isHighlighted = false; // Indicates whether the background is highlighted
-  let elapsedSeconds = 0; // Number of seconds since flashing started
+  let elapsedTime = 0; // Time elapsed in milliseconds
 
   // Switches the background color
   function flash() {
@@ -92,18 +97,18 @@ function startFlashing() {
   // Changes the background color immediately
   flash();
 
-  // Switches the background color every second
+  // Switches the background color at regular intervals
   flashingTimer = setInterval(function () {
-    elapsedSeconds++;
+    elapsedTime += flashingInterval;
 
     // Limits flashing duration to prevent an infinite loop in Jest tests
-    if (elapsedSeconds === flashingDurationSeconds) {
+    if (elapsedTime >= flashingDuration) {
       stopFlashing();
       return;
     }
 
     flash();
-  }, 300);
+  }, flashingInterval);
 }
 
 function stopFlashing() {
@@ -113,6 +118,8 @@ function stopFlashing() {
   // Restores the original background color
   document.body.style.backgroundColor = "";
 }
+
+// === Event listeners ===
 
 // Registers the handler for the Stop Alarm button
 document.getElementById("stop").addEventListener("click", stopFlashing);
