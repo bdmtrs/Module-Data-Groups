@@ -42,13 +42,13 @@ function showPreviousImage() {
 
 let autoPlayTimer; // Auto-play interval
 
-// Starts auto-play by converting the selected delay to milliseconds
 function startAutoPlay(navigateImage) {
   const delaySelect = document.getElementById("slideshow-delay");
   const delay = Number(delaySelect.value);
 
+  // Starts auto-play by converting the selected delay to milliseconds
   autoPlayTimer = setInterval(navigateImage, delay * 1000);
-  updateNavigationButtons(true);
+  updateCarouselControls(true);
 }
 
 function startAutoForward() {
@@ -61,10 +61,10 @@ function startAutoBackward() {
 
 function stopAutoPlay() {
   clearInterval(autoPlayTimer);
-  updateNavigationButtons(false);
+  updateCarouselControls(false);
 }
 
-function updateNavigationButtons(isAutoPlayActive) {
+function updateCarouselControls(isAutoPlayActive) {
   document.getElementById("auto-backward").disabled = isAutoPlayActive;
   document.getElementById("backward-btn").disabled = isAutoPlayActive;
   document.getElementById("forward-btn").disabled = isAutoPlayActive;

@@ -1,5 +1,15 @@
 body {
+  margin: 0;
+  padding: 30px;
+  background-color: #f5f1eb;
+  color: #40362e;
+  font-family: Arial, sans-serif;
   text-align: center;
+}
+
+h1 {
+  margin: 0 0 24px;
+  font-size: 32px;
 }
 
 .carousel-image-container {
@@ -7,18 +17,15 @@ body {
   display: inline-block;
 }
 
-.carousel-controls {
-  margin-top: 20px;
-}
-
-.carousel-settings {
-  margin-top: 20px;
-}
-
 #carousel-img {
-  width: 900px;
+  display: block;
+  width: auto;
+  height: calc(100vh - 220px);
+  max-width: 900px;
+  max-height: 600px;
   aspect-ratio: 3 / 2;
   object-fit: cover;
+  border-radius: 8px;
 }
 
 #image-number {
@@ -28,11 +35,73 @@ body {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background-color: white;
-  color: black;
-  font-size: 20px;
-  font-weight: bold;
+  background-color: #f5f1eb;
+  color: #40362e;
+  font-size: 18px;
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+.carousel-controls {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: #8c715b;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #735b48;
+}
+
+button:disabled {
+  background-color: #e5ded5;
+  color: #a69b90;
+  cursor: default;
+}
+
+.carousel-settings {
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+#slideshow-delay {
+  appearance: none;
+  margin-left: 6px;
+  padding: 6px 30px 6px 12px;
+  border: 1px solid #b8a797;
+  border-radius: 6px;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1L6 6L11 1' fill='none' stroke='%2340362e' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  color: #40362e;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#slideshow-delay:disabled {
+  background-color: #e5ded5;
+  color: #a69b90;
+  cursor: default;
+}
+
+#slideshow-delay:hover:not(:disabled) {
+  background-color: #e5ded5;
+  border-color: #8c715b;
+}
+
+button:focus,
+#slideshow-delay:focus {
+  outline: none;
 }
