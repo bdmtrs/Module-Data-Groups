@@ -1,5 +1,8 @@
+// === Quote display ===
+
 function displayRandomQuote() {
-  const randomQuote = pickFromArray(quotes);
+  const randomIndex = Math.floor(Math.random() * quotes.length);
+  const randomQuote = quotes[randomIndex];
 
   const quoteElement = document.getElementById("quote");
   const authorElement = document.getElementById("author");
@@ -8,6 +11,8 @@ function displayRandomQuote() {
   quoteElement.innerText = randomQuote.quote;
   authorElement.innerText = randomQuote.author;
 }
+
+// === Auto-play ===
 
 let autoPlayTimer; // Auto-play interval
 
@@ -25,6 +30,8 @@ function toggleAutoPlay() {
     autoPlayStatus.innerText = "Auto-play: OFF";
   }
 }
+
+// === Event listeners ===
 
 // Displays a random quote when the page loads
 window.addEventListener("load", displayRandomQuote);
