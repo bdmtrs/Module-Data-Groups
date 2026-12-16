@@ -40,14 +40,21 @@ function showPreviousImage() {
 
 let autoPlayTimer; // Auto-play interval
 
-function startAutoForward() {
-  autoPlayTimer = setInterval(showNextImage, 2000);
+// Starts auto-play by converting the selected delay to milliseconds
+function startAutoPlay(navigateImage) {
+  const delaySelect = document.getElementById("slideshow-delay");
+  const delay = Number(delaySelect.value);
+
+  autoPlayTimer = setInterval(navigateImage, delay * 1000);
   updateNavigationButtons(true);
 }
 
+function startAutoForward() {
+  startAutoPlay(showNextImage);
+}
+
 function startAutoBackward() {
-  autoPlayTimer = setInterval(showPreviousImage, 2000);
-  updateNavigationButtons(true);
+  startAutoPlay(showPreviousImage);
 }
 
 function stopAutoPlay() {
@@ -61,6 +68,7 @@ function updateNavigationButtons(isAutoPlayActive) {
   document.getElementById("forward-btn").disabled = isAutoPlayActive;
   document.getElementById("auto-forward").disabled = isAutoPlayActive;
   document.getElementById("stop").disabled = !isAutoPlayActive;
+  document.getElementById("slideshow-delay").disabled = isAutoPlayActive;
 }
 
 // === Event listeners ===

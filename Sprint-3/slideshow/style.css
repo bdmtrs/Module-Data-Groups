@@ -6,6 +6,10 @@ body {
   margin-top: 20px;
 }
 
+.carousel-settings {
+  margin-top: 20px;
+}
+
 #carousel-img {
   width: 900px;
   aspect-ratio: 3 / 2;
