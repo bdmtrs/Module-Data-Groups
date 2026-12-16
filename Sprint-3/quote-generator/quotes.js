@@ -1,3 +1,49 @@
+// === Quote display ===
+
+function displayRandomQuote() {
+  const randomIndex = Math.floor(Math.random() * quotes.length);
+  const randomQuote = quotes[randomIndex];
+
+  const quoteElement = document.getElementById("quote");
+  const authorElement = document.getElementById("author");
+
+  // Displays the selected quote and its author
+  quoteElement.innerText = randomQuote.quote;
+  authorElement.innerText = randomQuote.author;
+}
+
+// === Auto-play ===
+
+let autoPlayTimer; // Auto-play interval
+
+function toggleAutoPlay() {
+  const autoPlayCheckbox = document.getElementById("auto-play");
+  const autoPlayStatus = document.getElementById("auto-play-status");
+
+  if (autoPlayCheckbox.checked) {
+    // Starts automatic quote switching
+    autoPlayTimer = setInterval(displayRandomQuote, 60000);
+    autoPlayStatus.innerText = "Auto-play: ON";
+  } else {
+    // Stops automatic quote switching
+    clearInterval(autoPlayTimer);
+    autoPlayStatus.innerText = "Auto-play: OFF";
+  }
+}
+
+// === Event listeners ===
+
+// Displays a random quote when the page loads
+window.addEventListener("load", displayRandomQuote);
+
+// Displays a random quote when the New quote button is clicked
+document
+  .getElementById("new-quote")
+  .addEventListener("click", displayRandomQuote);
+
+// Toggles auto-play when the checkbox state changes
+document.getElementById("auto-play").addEventListener("change", toggleAutoPlay);
+
 // DO NOT EDIT BELOW HERE
 
 // pickFromArray is a function which will return one item, at
