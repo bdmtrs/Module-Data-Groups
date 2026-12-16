@@ -8,6 +8,24 @@ function displayRandomQuote() {
   quoteElement.innerText = randomQuote.quote;
   authorElement.innerText = randomQuote.author;
 }
+
+let autoPlayTimer; // Auto-play interval
+
+function toggleAutoPlay() {
+  const autoPlayCheckbox = document.getElementById("auto-play");
+  const autoPlayStatus = document.getElementById("auto-play-status");
+
+  if (autoPlayCheckbox.checked) {
+    // Starts automatic quote switching
+    autoPlayTimer = setInterval(displayRandomQuote, 60000);
+    autoPlayStatus.innerText = "Auto-play: ON";
+  } else {
+    // Stops automatic quote switching
+    clearInterval(autoPlayTimer);
+    autoPlayStatus.innerText = "Auto-play: OFF";
+  }
+}
+
 // Displays a random quote when the page loads
 window.addEventListener("load", displayRandomQuote);
 
@@ -15,6 +33,9 @@ window.addEventListener("load", displayRandomQuote);
 document
   .getElementById("new-quote")
   .addEventListener("click", displayRandomQuote);
+
+// Toggles auto-play when the checkbox state changes
+document.getElementById("auto-play").addEventListener("change", toggleAutoPlay);
 
 // DO NOT EDIT BELOW HERE
 

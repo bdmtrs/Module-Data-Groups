@@ -46,3 +46,9 @@ body {
 #new-quote:hover {
   background-color: #d49a43;
 }
+
+.quote-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
