@@ -11,6 +11,11 @@ function displayRandomQuote() {
 // Displays a random quote when the page loads
 window.addEventListener("load", displayRandomQuote);
 
+// Displays a random quote when the New quote button is clicked
+document
+  .getElementById("new-quote")
+  .addEventListener("click", displayRandomQuote);
+
 // DO NOT EDIT BELOW HERE
 
 // pickFromArray is a function which will return one item, at
