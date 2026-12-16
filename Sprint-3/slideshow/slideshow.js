@@ -10,8 +10,10 @@ let currentImageIndex = 0; // Index of the currently displayed image
 
 function displayImage() {
   const carouselImage = document.getElementById("carousel-img");
+  const imageNumber = document.getElementById("image-number");
 
   carouselImage.src = images[currentImageIndex];
+  imageNumber.innerText = currentImageIndex + 1;
 }
 
 function showNextImage() {
