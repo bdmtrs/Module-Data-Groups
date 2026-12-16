@@ -36,12 +36,52 @@ function showPreviousImage() {
   displayImage();
 }
 
+// === Auto-play ===
+
+let autoPlayTimer; // Auto-play interval
+
+function startAutoForward() {
+  autoPlayTimer = setInterval(showNextImage, 2000);
+  updateNavigationButtons(true);
+}
+
+function startAutoBackward() {
+  autoPlayTimer = setInterval(showPreviousImage, 2000);
+  updateNavigationButtons(true);
+}
+
+function stopAutoPlay() {
+  clearInterval(autoPlayTimer);
+  updateNavigationButtons(false);
+}
+
+function updateNavigationButtons(isAutoPlayActive) {
+  document.getElementById("auto-backward").disabled = isAutoPlayActive;
+  document.getElementById("backward-btn").disabled = isAutoPlayActive;
+  document.getElementById("forward-btn").disabled = isAutoPlayActive;
+  document.getElementById("auto-forward").disabled = isAutoPlayActive;
+  document.getElementById("stop").disabled = !isAutoPlayActive;
+}
+
 // === Event listeners ===
 
 // Displays the next image when the Forward button is clicked
 document.getElementById("forward-btn").addEventListener("click", showNextImage);
 
-// Displays the previous image when the Backwards button is clicked
+// Displays the previous image when the Back button is clicked
 document
   .getElementById("backward-btn")
   .addEventListener("click", showPreviousImage);
+
+// Starts forward auto-play when the Auto Forward button is clicked
+document
+  .getElementById("auto-forward")
+  .addEventListener("click", startAutoForward);
+
+// Starts backward auto-play when the Auto Back button is clicked
+document
+  .getElementById("auto-backward")
+  .addEventListener("click", startAutoBackward);
+
+// Stops auto-play when the Stop button is clicked
+document.getElementById("stop").addEventListener("click", stopAutoPlay);
