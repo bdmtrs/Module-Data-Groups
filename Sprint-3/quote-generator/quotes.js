@@ -1,3 +1,16 @@
+function displayRandomQuote() {
+  const randomQuote = pickFromArray(quotes);
+
+  const quoteElement = document.getElementById("quote");
+  const authorElement = document.getElementById("author");
+
+  // Displays the selected quote and its author
+  quoteElement.innerText = randomQuote.quote;
+  authorElement.innerText = randomQuote.author;
+}
+// Displays a random quote when the page loads
+window.addEventListener("load", displayRandomQuote);
+
 // DO NOT EDIT BELOW HERE
 
 // pickFromArray is a function which will return one item, at
